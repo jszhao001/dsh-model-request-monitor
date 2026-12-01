@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-request-monitor",
-  "version": "0.4.2",
+  "version": "1.0.0",
   "description": "Inspect model HTTP traffic, request details, and endpoint latency in DeepSeek Harness",
   "type": "module",
   "exports": {
@@ -26,12 +26,15 @@
     "test": "node --test *.test.js"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0",
     "node": ">=22.13.0"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.3.0",
+      "node": ">=22.13.0"
     },
     "client": {
       "platform": "web",
@@ -46,11 +49,57 @@
   },
   "dependencies": {
     "zod": "^4.1.0",
-    "@deepseek-ai/schemastery": ">=3.18.2"
+    "@deepseek-ai/schemastery": "^3.18.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-client-connection": "*",
+    "@deepseek-ai/dsh-client-ui-conversation": "*",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "*",
+    "@deepseek-ai/dsh-client-ui-settings": "*",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-conversation": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-right": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-settings": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-plugin-manager": {
+      "optional": true
+    }
   },
   "keywords": [
+    "dsh",
     "dsh-plugin",
+    "deepseek",
     "deepseek-harness",
-    "observability"
-  ]
+    "plugin",
+    "observability",
+    "http",
+    "latency"
+  ],
+  "author": "jszhao001",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jszhao001/dsh-model-request-monitor.git"
+  },
+  "homepage": "https://github.com/jszhao001/dsh-model-request-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/jszhao001/dsh-model-request-monitor/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

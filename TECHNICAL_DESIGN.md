@@ -5,7 +5,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 插件名称 | dsh-model-request-monitor |
-| 当前版本 | 0.4.2 |
+| 当前版本 | 1.0.0 |
 | 最近核对日期 | 2026-12-01 |
 | 运行环境 | DeepSeek Harness（DSH）桌面版或 Web profile |
 | 主要运行时 | Node.js >=22.13.0、SQLite、React；DSH >=0.2.2-rc.5 <0.3.0 |
@@ -273,7 +273,7 @@ LIMIT 51
 
 接口聚合按 method、origin、path、measurement_kind 分组，返回请求量最多的 100 个分组，并以 endpointsTruncated 告知前端。独立 totals 查询覆盖完整范围，单条请求列表支持持续分页。同步扫描在 Worker 内执行，数据库规模仍会影响查询完成时间。
 
-数据库通过 monitor_migrations 记录一次性迁移。0.4.2 首次打开时移除已有记录的 shellCommand，保留其余正文和元数据，后续重启保留新生成的脱敏命令。该操作清理当前逻辑记录，外部备份中的旧数据需要独立管理。
+数据库通过 monitor_migrations 记录一次性迁移。首次从早期版本打开时移除已有记录的 shellCommand，保留其余正文和元数据，后续重启保留新生成的脱敏命令。该操作清理当前逻辑记录，外部备份中的旧数据需要独立管理。
 
 ### 8.5 指标语义
 
@@ -427,14 +427,14 @@ Fetch 在请求开始时读取配置，确定正文读取预算及缓存策略�
 
 ## 13. 打包、安装与升级
 
-项目使用 npm pack 生成离线安装包。当前包名为 dsh-model-request-monitor-0.4.2.tgz。
+项目使用 npm pack 生成离线安装包。当前包名为 dsh-model-request-monitor-1.0.0.tgz。
 
 macOS 桌面版安装：
 
 ```sh
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
   plugin --profile desktop add \
-  "/absolute/path/dsh-model-request-monitor-0.4.2.tgz"
+  "/absolute/path/dsh-model-request-monitor-1.0.0.tgz"
 ```
 
 安装后需要完全退出并重启 DSH，使 Host bundle、Client bundle 和侧边栏注册重新加载。

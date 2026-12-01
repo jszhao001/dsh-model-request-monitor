@@ -4,23 +4,24 @@
 
 ## 安装或升级
 
-在项目目录中生成安装包：
+从 npm 安装，把 `desktop` 换成 `web` 即可装进 Web 版 profile：
 
 ```sh
-npm pack
+dsh plugin --profile desktop add dsh-model-request-monitor
 ```
 
-桌面版 macOS 使用随应用安装的 CLI：
+桌面版 macOS 若 `dsh` 不在 PATH，使用随应用安装的 CLI：
 
 ```sh
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add "$PWD/dsh-model-request-monitor-0.4.2.tgz"
+  plugin --profile desktop add dsh-model-request-monitor
 ```
 
-Web 版可以使用启动该 Web 实例的 CLI：
+离线环境或需要固定版本时，先生成安装包再装本地文件：
 
 ```sh
-dsh plugin --profile web add "$PWD/dsh-model-request-monitor-0.4.2.tgz"
+npm pack
+dsh plugin --profile desktop add "$PWD/dsh-model-request-monitor-1.0.0.tgz"
 ```
 
 重新启动对应的 DSH 实例，进入会话，在顶部选择「模型请求」。窗口较窄时从「更多会话视图」打开。
@@ -46,7 +47,7 @@ dsh plugin --profile web add "$PWD/dsh-model-request-monitor-0.4.2.tgz"
 
 「清理已缓存正文」可清空已有记录的正文和重建命令，保留请求元数据。关闭缓存开关只影响后续采集。
 
-升级到 0.4.2 后首次打开数据库时，会一次性移除旧记录中的 shellCommand，保留其他正文及元数据。
+从早期版本升级上来的数据库，首次打开时会一次性移除旧记录中的 shellCommand，保留其他正文及元数据。
 
 工具调用通过会话 ID、调用 ID 和请求序号去重。等待工具结果的内存关联最多保留 1000 个调用、每个最多 1 小时，超出时移除旧关联。
 
