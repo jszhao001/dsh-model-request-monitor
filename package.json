@@ -1,0 +1,56 @@
+{
+  "name": "dsh-model-request-monitor",
+  "version": "0.4.2",
+  "description": "Inspect model HTTP traffic, request details, and endpoint latency in DeepSeek Harness",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "capture.js",
+    "privacy.js",
+    "policy.js",
+    "store.js",
+    "projection.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "TECHNICAL_DESIGN.md",
+    "tools.js",
+    "async-store.js"
+  ],
+  "scripts": {
+    "test": "node --test *.test.js"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=22.13.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "dependencies": {
+    "zod": "^4.1.0",
+    "@deepseek-ai/schemastery": ">=3.18.2"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "observability"
+  ]
+}

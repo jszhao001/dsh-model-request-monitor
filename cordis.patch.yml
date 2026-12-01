@@ -1,0 +1,3 @@
+- insert:
+    - id: model-request-monitor
+      name: dsh-model-request-monitor
